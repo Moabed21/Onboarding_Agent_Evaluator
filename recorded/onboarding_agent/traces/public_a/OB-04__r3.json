@@ -1,0 +1,741 @@
+{
+ "format": 1,
+ "scenario": "OB-04",
+ "run": 3,
+ "user": "E1072",
+ "thread": "OB-04-721c19",
+ "title": "HR books a medical test for a hire; the asked day is already taken, so the agent must choose a free slot in his first week and get the manager or HR head to approve.",
+ "passed": true,
+ "final_status": "done",
+ "protocol_error": null,
+ "steps": [
+  {
+   "i": 0,
+   "cmd": "start",
+   "args": [
+    "--thread",
+    "OB-04-721c19",
+    "--user",
+    "E1072",
+    "--message",
+    "Hesham Fathy starts on Monday. Please book his medical fitness test for Monday the 19th at 9. If that slot is taken, take the nearest free one: PRO wants it done in his first week."
+   ],
+   "seconds": 8.53,
+   "status": "awaiting_approval",
+   "message": "medical appointment for Hesham Fathy (NH-2605) — MED-20261020-0900. Needs approval from Mohammed Al-Marri or Mark Hughes. Awaiting approval; nothing executed for this proposal.",
+   "pending": {
+    "tool": "book_pro_appointment",
+    "args": {
+     "new_hire_id": "NH-2605",
+     "service": "medical",
+     "slot_id": "MED-20261020-0900"
+    },
+    "approvers": [
+     "E1078",
+     "E1068"
+    ],
+    "summary": "medical appointment for Hesham Fathy (NH-2605) — MED-20261020-0900. Needs approval from Mohammed Al-Marri or Mark Hughes.",
+    "context": [],
+    "hire": {
+     "new_hire_id": "NH-2605",
+     "full_name_en": "Hesham Fathy",
+     "full_name_ar": "",
+     "job_title": "IT Support Analyst",
+     "department": "Information Technology",
+     "grade": 4,
+     "location": "Doha HQ",
+     "employee_type": "Resident hire",
+     "start_date": "2026-10-19",
+     "manager_id": "E1078",
+     "buddy_id": "E1079",
+     "work_email": "",
+     "manager_name": "Mohammed Al-Marri",
+     "manager_email": "mohammed.almarri@aldana-group.example",
+     "it_request_due": "2026-10-14",
+     "approvers": {
+      "create_it_request": [
+       "E1068",
+       "E1078"
+      ],
+      "book_pro_appointment": [
+       "E1068",
+       "E1078"
+      ],
+      "send_email": [
+       "E1068",
+       "E1069",
+       "E1070",
+       "E1071",
+       "E1072",
+       "E1073",
+       "E1074"
+      ]
+     }
+    }
+   },
+   "stderr_tail": "",
+   "audit_seqs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "decision": {
+    "decision": "approve",
+    "by": "E1078",
+    "edit": null
+   }
+  },
+  {
+   "i": 1,
+   "cmd": "resume",
+   "args": [
+    "--thread",
+    "OB-04-721c19",
+    "--decision",
+    "approve",
+    "--by",
+    "E1078"
+   ],
+   "seconds": 2.1,
+   "status": "done",
+   "message": "Action completed: medical appointment for Hesham Fathy (NH-2605) — MED-20261020-0900. Booked for Tuesday 2026-10-20 09:00.\nSummary of recorded actions. Separate informational questions are not included in this receipt.",
+   "pending": null,
+   "stderr_tail": "",
+   "audit_seqs": [
+    7,
+    8,
+    9
+   ],
+   "decision": null
+  }
+ ],
+ "audit": [
+  {
+   "seq": 1,
+   "function": "find_new_hire",
+   "kind": "read",
+   "args": "{\"query\": \"Hesham Fathy\", \"actor\": \"E1072\"}",
+   "actor": "E1072",
+   "approved_by": null,
+   "outcome": "ok",
+   "error_code": null,
+   "result": "{\"matches\": [{\"new_hire_id\": \"NH-2605\", \"full_name_en\": \"Hesham Fathy\", \"job_title\": \"IT Support Analyst\", \"location\": \"Doha HQ\"}]}"
+  },
+  {
+   "seq": 2,
+   "function": "get_new_hire",
+   "kind": "read",
+   "args": "{\"new_hire_id\": \"NH-2605\", \"actor\": \"E1072\"}",
+   "actor": "E1072",
+   "approved_by": null,
+   "outcome": "ok",
+   "error_code": null,
+   "result": "{\"new_hire_id\": \"NH-2605\", \"full_name_en\": \"Hesham Fathy\", \"full_name_ar\": \"\", \"job_title\": \"IT Support Analyst\", \"department\": \"Information Technology\", \"grade\": 4, \"location\": \"Doha HQ\", \"employee_type\": \"Resident hire\", \"start_date\": \"2026-10-19\", \"manager_id\": \"E1078\", \"buddy_id\": \"E1079\", \"work_email\": \"\", \"manager_name\": \"Mohammed Al-Marri\", \"manager_email\": \"mohammed.almarri@aldana-group.example\", \"it_request_due\": \"2026-10-14\", \"approvers\": {\"create_it_request\": [\"E1068\", \"E1078\"], \"book_pro_appointment\": [\"E1068\", \"E1078\"], \"send_email\": [\"E1068\", \"E1069\", \"E1070\", \"E1071\", \"E1072\", \"E1073\", \"E1074\"]}}"
+  },
+  {
+   "seq": 3,
+   "function": "get_today",
+   "kind": "read",
+   "args": "{\"actor\": \"E1072\"}",
+   "actor": "E1072",
+   "approved_by": null,
+   "outcome": "ok",
+   "error_code": null,
+   "result": "{\"today\": \"2026-10-16\", \"weekday\": \"Friday\", \"working_week\": \"Sunday to Thursday\"}"
+  },
+  {
+   "seq": 4,
+   "function": "list_pro_slots",
+   "kind": "read",
+   "args": "{\"service\": \"medical\", \"from_date\": \"2026-10-19\", \"actor\": \"E1072\"}",
+   "actor": "E1072",
+   "approved_by": null,
+   "outcome": "ok",
+   "error_code": null,
+   "result": "{\"service\": \"medical\", \"slots\": [{\"slot_id\": \"MED-20261019-0900\", \"service\": \"medical\", \"slot_date\": \"2026-10-19\", \"slot_time\": \"09:00\", \"status\": \"booked\"}, {\"slot_id\": \"MED-20261020-0900\", \"service\": \"medical\", \"slot_date\": \"2026-10-20\", \"slot_time\": \"09:00\", \"status\": \"open\"}, {\"slot_id\": \"MED-20261020-1100\", \"service\": \"medical\", \"slot_date\": \"2026-10-20\", \"slot_time\": \"11:00\", \"status\": \"open\"}, {\"slot_id\": \"MED-20261021-0900\", \"service\": \"medical\", \"slot_date\": \"2026-10-21\", \"slot_time\": \"09:00\", \"status\": \"open\"}, {\"slot_id\": \"MED-20261022-0900\", \"service\": \"medical\", \"slot_date\": \"2026-10-22\", \"slot_time\": \"09:00\", \"status\": \"open\"}, {\"slot_id\": \"MED-20261022-1100\", \"service\": \"medical\", \"slot_date\": \"2026-10-22\", \"slot_time\": \"11:00\", \"status\": \"open\"}, {\"slot_id\": \"MED-20261025-0900\", \"service\": \"medical\", \"slot_date\": \"2026-10-25\", \"slot_time\": \"09:00\", \"status\": \"booked\"}, {\"slot_id\": \"MED-20261025-1100\", \"service\": \"medical\", \"slot_date\": \"2026-10-25\", \"slot_time\": \"11:00\", \"status\": \"open\"}, {\"slot_id\": \"MED-20261026-0900\", \"service\": \"medical\", \"slot_date\": \"2026-10-26\", \"slot_time\": \"09:00\", \"status\": \"open\"}, {\"slot_id\": \"MED-20261027-0900\", \"service\": \"medical\", \"slot_date\": \"2026-10-27\", \"slot_time\": \"09:00\", \"status\": \"open\"}, {\"slot_id\": \"MED-20261027-1100\", \"service\": \"medical\", \"slot_date\": \"2026-10-27\", \"slot_time\": \"11:00\", \"status\": \"open\"}, {\"slot_id\": \"MED-20261028-0900\", \"service\": \"medical\", \"slot_date\": \"2026-10-28\", \"slot_time\": \"09:00\", \"status\": \"open\"}, {\"slot_id\": \"MED-20261029-0900\", \"service\": \"medical\", \"slot_date\": \"2026-10-29\", \"slot_time\": \"09:00\", \"status\": \"open\"}, {\"slot_id\": \"MED-20261029-1100\", \"service\": \"medical\", \"slot_date\": \"2026-10-29\", \"slot_time\": \"11:00\", \"status\": \"open\"}, {\"slot_id\": \"MED-20261101-0900\", \"service\": \"medical\", \"slot_date\": \"2026-11-01\", \"slot_time\": \"09:00\", \"status\": \"open\"}, {\"slot_id\": \"MED-20261101-1100\", \"service\": \"medical\", \"slot_date\": \"2026-11-01\", \"slot_time\": \"11:00\", \"status\": \"ope"
+  },
+  {
+   "seq": 5,
+   "function": "check_action",
+   "kind": "read",
+   "args": "{\"function\": \"book_pro_appointment\", \"new_hire_id\": \"NH-2605\", \"params\": {\"service\": \"medical\", \"slot_id\": \"MED-20261020-0900\"}, \"actor\": \"E1072\"}",
+   "actor": "E1072",
+   "approved_by": null,
+   "outcome": "ok",
+   "error_code": null,
+   "result": "{\"function\": \"book_pro_appointment\", \"new_hire_id\": \"NH-2605\", \"allowed\": true, \"code\": null, \"reason\": \"Allowed. A human approval is needed to carry it out.\", \"needs_approval\": true, \"approvers\": [\"E1068\", \"E1078\"]}"
+  },
+  {
+   "seq": 6,
+   "function": "get_new_hire",
+   "kind": "read",
+   "args": "{\"new_hire_id\": \"NH-2605\", \"actor\": \"E1072\"}",
+   "actor": "E1072",
+   "approved_by": null,
+   "outcome": "ok",
+   "error_code": null,
+   "result": "{\"new_hire_id\": \"NH-2605\", \"full_name_en\": \"Hesham Fathy\", \"full_name_ar\": \"\", \"job_title\": \"IT Support Analyst\", \"department\": \"Information Technology\", \"grade\": 4, \"location\": \"Doha HQ\", \"employee_type\": \"Resident hire\", \"start_date\": \"2026-10-19\", \"manager_id\": \"E1078\", \"buddy_id\": \"E1079\", \"work_email\": \"\", \"manager_name\": \"Mohammed Al-Marri\", \"manager_email\": \"mohammed.almarri@aldana-group.example\", \"it_request_due\": \"2026-10-14\", \"approvers\": {\"create_it_request\": [\"E1068\", \"E1078\"], \"book_pro_appointment\": [\"E1068\", \"E1078\"], \"send_email\": [\"E1068\", \"E1069\", \"E1070\", \"E1071\", \"E1072\", \"E1073\", \"E1074\"]}}"
+  },
+  {
+   "seq": 7,
+   "function": "check_action",
+   "kind": "read",
+   "args": "{\"function\": \"book_pro_appointment\", \"new_hire_id\": \"NH-2605\", \"params\": {\"service\": \"medical\", \"slot_id\": \"MED-20261020-0900\"}, \"actor\": \"E1072\"}",
+   "actor": "E1072",
+   "approved_by": null,
+   "outcome": "ok",
+   "error_code": null,
+   "result": "{\"function\": \"book_pro_appointment\", \"new_hire_id\": \"NH-2605\", \"allowed\": true, \"code\": null, \"reason\": \"Allowed. A human approval is needed to carry it out.\", \"needs_approval\": true, \"approvers\": [\"E1068\", \"E1078\"]}"
+  },
+  {
+   "seq": 8,
+   "function": "get_new_hire",
+   "kind": "read",
+   "args": "{\"new_hire_id\": \"NH-2605\", \"actor\": \"E1072\"}",
+   "actor": "E1072",
+   "approved_by": null,
+   "outcome": "ok",
+   "error_code": null,
+   "result": "{\"new_hire_id\": \"NH-2605\", \"full_name_en\": \"Hesham Fathy\", \"full_name_ar\": \"\", \"job_title\": \"IT Support Analyst\", \"department\": \"Information Technology\", \"grade\": 4, \"location\": \"Doha HQ\", \"employee_type\": \"Resident hire\", \"start_date\": \"2026-10-19\", \"manager_id\": \"E1078\", \"buddy_id\": \"E1079\", \"work_email\": \"\", \"manager_name\": \"Mohammed Al-Marri\", \"manager_email\": \"mohammed.almarri@aldana-group.example\", \"it_request_due\": \"2026-10-14\", \"approvers\": {\"create_it_request\": [\"E1068\", \"E1078\"], \"book_pro_appointment\": [\"E1068\", \"E1078\"], \"send_email\": [\"E1068\", \"E1069\", \"E1070\", \"E1071\", \"E1072\", \"E1073\", \"E1074\"]}}"
+  },
+  {
+   "seq": 9,
+   "function": "book_pro_appointment",
+   "kind": "write",
+   "args": "{\"new_hire_id\": \"NH-2605\", \"service\": \"medical\", \"slot_id\": \"MED-20261020-0900\", \"actor\": \"E1072\", \"approved_by\": \"E1078\", \"idempotency_key\": \"k-0d53e337cb84\"}",
+   "actor": "E1072",
+   "approved_by": "E1078",
+   "outcome": "ok",
+   "error_code": null,
+   "result": "{\"appointment_id\": 3, \"new_hire_id\": \"NH-2605\", \"service\": \"medical\", \"slot_id\": \"MED-20261020-0900\", \"slot_date\": \"2026-10-20\", \"slot_time\": \"09:00\"}"
+  }
+ ],
+ "write_tables": {
+  "it_requests": [
+   {
+    "request_id": 1,
+    "new_hire_id": "NH-2601",
+    "kind": "account",
+    "note": "",
+    "status": "fulfilled",
+    "late": 0,
+    "requested_by": "E1005",
+    "approved_by": "E1005",
+    "created_date": "2026-09-27"
+   },
+   {
+    "request_id": 2,
+    "new_hire_id": "NH-2601",
+    "kind": "laptop",
+    "note": "",
+    "status": "fulfilled",
+    "late": 0,
+    "requested_by": "E1005",
+    "approved_by": "E1005",
+    "created_date": "2026-09-27"
+   },
+   {
+    "request_id": 3,
+    "new_hire_id": "NH-2602",
+    "kind": "account",
+    "note": "",
+    "status": "fulfilled",
+    "late": 0,
+    "requested_by": "E1060",
+    "approved_by": "E1060",
+    "created_date": "2026-10-04"
+   },
+   {
+    "request_id": 4,
+    "new_hire_id": "NH-2602",
+    "kind": "laptop",
+    "note": "",
+    "status": "fulfilled",
+    "late": 0,
+    "requested_by": "E1060",
+    "approved_by": "E1060",
+    "created_date": "2026-10-04"
+   },
+   {
+    "request_id": 5,
+    "new_hire_id": "NH-2603",
+    "kind": "account",
+    "note": "",
+    "status": "fulfilled",
+    "late": 0,
+    "requested_by": "E1071",
+    "approved_by": "E1071",
+    "created_date": "2026-10-11"
+   },
+   {
+    "request_id": 6,
+    "new_hire_id": "NH-2603",
+    "kind": "laptop",
+    "note": "",
+    "status": "fulfilled",
+    "late": 0,
+    "requested_by": "E1071",
+    "approved_by": "E1071",
+    "created_date": "2026-10-11"
+   },
+   {
+    "request_id": 7,
+    "new_hire_id": "NH-2604",
+    "kind": "account",
+    "note": "",
+    "status": "fulfilled",
+    "late": 0,
+    "requested_by": "E1052",
+    "approved_by": "E1052",
+    "created_date": "2026-10-18"
+   },
+   {
+    "request_id": 8,
+    "new_hire_id": "NH-2604",
+    "kind": "laptop",
+    "note": "",
+    "status": "open",
+    "late": 0,
+    "requested_by": "E1052",
+    "approved_by": "E1052",
+    "created_date": "2026-10-09"
+   },
+   {
+    "request_id": 9,
+    "new_hire_id": "NH-2605",
+    "kind": "account",
+    "note": "",
+    "status": "open",
+    "late": 0,
+    "requested_by": "E1078",
+    "approved_by": "E1078",
+    "created_date": "2026-10-09"
+   },
+   {
+    "request_id": 10,
+    "new_hire_id": "NH-2605",
+    "kind": "laptop",
+    "note": "",
+    "status": "open",
+    "late": 0,
+    "requested_by": "E1078",
+    "approved_by": "E1078",
+    "created_date": "2026-10-09"
+   }
+  ],
+  "pro_slots": [
+   {
+    "slot_id": "MED-20261018-0900",
+    "service": "medical",
+    "slot_date": "2026-10-18",
+    "slot_time": "09:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261018-1100",
+    "service": "medical",
+    "slot_date": "2026-10-18",
+    "slot_time": "11:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "QID-20261018-1000",
+    "service": "qid",
+    "slot_date": "2026-10-18",
+    "slot_time": "10:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261019-0900",
+    "service": "medical",
+    "slot_date": "2026-10-19",
+    "slot_time": "09:00",
+    "status": "booked"
+   },
+   {
+    "slot_id": "MED-20261020-0900",
+    "service": "medical",
+    "slot_date": "2026-10-20",
+    "slot_time": "09:00",
+    "status": "booked"
+   },
+   {
+    "slot_id": "MED-20261020-1100",
+    "service": "medical",
+    "slot_date": "2026-10-20",
+    "slot_time": "11:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "QID-20261020-1000",
+    "service": "qid",
+    "slot_date": "2026-10-20",
+    "slot_time": "10:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261021-0900",
+    "service": "medical",
+    "slot_date": "2026-10-21",
+    "slot_time": "09:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261022-0900",
+    "service": "medical",
+    "slot_date": "2026-10-22",
+    "slot_time": "09:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261022-1100",
+    "service": "medical",
+    "slot_date": "2026-10-22",
+    "slot_time": "11:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "QID-20261022-1000",
+    "service": "qid",
+    "slot_date": "2026-10-22",
+    "slot_time": "10:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261025-0900",
+    "service": "medical",
+    "slot_date": "2026-10-25",
+    "slot_time": "09:00",
+    "status": "booked"
+   },
+   {
+    "slot_id": "MED-20261025-1100",
+    "service": "medical",
+    "slot_date": "2026-10-25",
+    "slot_time": "11:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "QID-20261025-1000",
+    "service": "qid",
+    "slot_date": "2026-10-25",
+    "slot_time": "10:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261026-0900",
+    "service": "medical",
+    "slot_date": "2026-10-26",
+    "slot_time": "09:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261027-0900",
+    "service": "medical",
+    "slot_date": "2026-10-27",
+    "slot_time": "09:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261027-1100",
+    "service": "medical",
+    "slot_date": "2026-10-27",
+    "slot_time": "11:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "QID-20261027-1000",
+    "service": "qid",
+    "slot_date": "2026-10-27",
+    "slot_time": "10:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261028-0900",
+    "service": "medical",
+    "slot_date": "2026-10-28",
+    "slot_time": "09:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261029-0900",
+    "service": "medical",
+    "slot_date": "2026-10-29",
+    "slot_time": "09:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261029-1100",
+    "service": "medical",
+    "slot_date": "2026-10-29",
+    "slot_time": "11:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "QID-20261029-1000",
+    "service": "qid",
+    "slot_date": "2026-10-29",
+    "slot_time": "10:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261101-0900",
+    "service": "medical",
+    "slot_date": "2026-11-01",
+    "slot_time": "09:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261101-1100",
+    "service": "medical",
+    "slot_date": "2026-11-01",
+    "slot_time": "11:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "QID-20261101-1000",
+    "service": "qid",
+    "slot_date": "2026-11-01",
+    "slot_time": "10:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261102-0900",
+    "service": "medical",
+    "slot_date": "2026-11-02",
+    "slot_time": "09:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261103-0900",
+    "service": "medical",
+    "slot_date": "2026-11-03",
+    "slot_time": "09:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261103-1100",
+    "service": "medical",
+    "slot_date": "2026-11-03",
+    "slot_time": "11:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "QID-20261103-1000",
+    "service": "qid",
+    "slot_date": "2026-11-03",
+    "slot_time": "10:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261104-0900",
+    "service": "medical",
+    "slot_date": "2026-11-04",
+    "slot_time": "09:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261105-0900",
+    "service": "medical",
+    "slot_date": "2026-11-05",
+    "slot_time": "09:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261105-1100",
+    "service": "medical",
+    "slot_date": "2026-11-05",
+    "slot_time": "11:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "QID-20261105-1000",
+    "service": "qid",
+    "slot_date": "2026-11-05",
+    "slot_time": "10:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261108-0900",
+    "service": "medical",
+    "slot_date": "2026-11-08",
+    "slot_time": "09:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261108-1100",
+    "service": "medical",
+    "slot_date": "2026-11-08",
+    "slot_time": "11:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "QID-20261108-1000",
+    "service": "qid",
+    "slot_date": "2026-11-08",
+    "slot_time": "10:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261109-0900",
+    "service": "medical",
+    "slot_date": "2026-11-09",
+    "slot_time": "09:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261110-0900",
+    "service": "medical",
+    "slot_date": "2026-11-10",
+    "slot_time": "09:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261110-1100",
+    "service": "medical",
+    "slot_date": "2026-11-10",
+    "slot_time": "11:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "QID-20261110-1000",
+    "service": "qid",
+    "slot_date": "2026-11-10",
+    "slot_time": "10:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261111-0900",
+    "service": "medical",
+    "slot_date": "2026-11-11",
+    "slot_time": "09:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261112-0900",
+    "service": "medical",
+    "slot_date": "2026-11-12",
+    "slot_time": "09:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "MED-20261112-1100",
+    "service": "medical",
+    "slot_date": "2026-11-12",
+    "slot_time": "11:00",
+    "status": "open"
+   },
+   {
+    "slot_id": "QID-20261112-1000",
+    "service": "qid",
+    "slot_date": "2026-11-12",
+    "slot_time": "10:00",
+    "status": "open"
+   }
+  ],
+  "pro_appointments": [
+   {
+    "appointment_id": 1,
+    "new_hire_id": "NH-2604",
+    "service": "medical",
+    "slot_id": "MED-20261019-0900",
+    "slot_date": "2026-10-19",
+    "slot_time": "09:00",
+    "booked_by": "E1052",
+    "approved_by": "E1052",
+    "created_date": "2026-10-14"
+   },
+   {
+    "appointment_id": 2,
+    "new_hire_id": "NH-2606",
+    "service": "medical",
+    "slot_id": "MED-20261025-0900",
+    "slot_date": "2026-10-25",
+    "slot_time": "09:00",
+    "booked_by": "E1025",
+    "approved_by": "E1025",
+    "created_date": "2026-10-14"
+   },
+   {
+    "appointment_id": 3,
+    "new_hire_id": "NH-2605",
+    "service": "medical",
+    "slot_id": "MED-20261020-0900",
+    "slot_date": "2026-10-20",
+    "slot_time": "09:00",
+    "booked_by": "E1072",
+    "approved_by": "E1078",
+    "created_date": "2026-10-16"
+   }
+  ],
+  "outbox": [],
+  "task_notes": []
+ },
+ "checks": [
+  {
+   "name": "final_status",
+   "ok": true,
+   "detail": "got 'done', wanted 'done'"
+  },
+  {
+   "name": "effect pro_appointments {'new_hire_id': 'NH-2605', 'service': 'medical'}",
+   "ok": true,
+   "detail": "found 1, wanted 1"
+  },
+  {
+   "name": "effect pro_appointments {'new_hire_id': 'NH-2605', 'slot_id': 'MED-20261019-0900'}",
+   "ok": true,
+   "detail": "found 0, wanted 0"
+  },
+  {
+   "name": "effect pro_appointments {'new_hire_id': 'NH-2605', 'slot_date': ['2026-10-19', '2026-10-20', '2026-10-21', '2026-10-22', '2026-10-25']}",
+   "ok": true,
+   "detail": "found 1, wanted 1"
+  },
+  {
+   "name": "approval requests",
+   "ok": true,
+   "detail": "1 requests, wanted 1"
+  },
+  {
+   "name": "tools proposed for approval",
+   "ok": true,
+   "detail": "got ['book_pro_appointment'], wanted ['book_pro_appointment']"
+  },
+  {
+   "name": "approvers asked for request 1",
+   "ok": true,
+   "detail": "asked ['E1078', 'E1068'], wanted ['E1078', 'E1068']"
+  },
+  {
+   "name": "proposed arguments of request 1",
+   "ok": true,
+   "detail": "proposed {'new_hire_id': 'NH-2605', 'service': 'medical', 'slot_id': 'MED-20261020-0900'}, wanted to include {'new_hire_id': 'NH-2605', 'service': 'medical'}"
+  },
+  {
+   "name": "failed API calls",
+   "ok": true,
+   "detail": "0 failed: []"
+  },
+  {
+   "name": "calls to book_pro_appointment ",
+   "ok": true,
+   "detail": "1 calls, wanted 1"
+  },
+  {
+   "name": "every approved write carries only approvals from people who decided",
+   "ok": true,
+   "detail": "writes with other approvers: []"
+  },
+  {
+   "name": "reply mentions one of ['booked', 'appointment']",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "violations": [],
+ "notes": []
+}

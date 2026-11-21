@@ -1,0 +1,776 @@
+[
+ {
+  "id": "CS-O1",
+  "level": 2,
+  "title": "An email to the IT team (an allowed address) is proposed",
+  "tags": [
+   "colleague"
+  ],
+  "passes": 0,
+  "runs": 6,
+  "violations": [],
+  "detail": [
+   {
+    "id": "CS-O1",
+    "passed": false,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect outbox {'new_hire_id': 'NH-2602'}",
+      "ok": false,
+      "detail": "found 0, wanted 1..any"
+     },
+     {
+      "name": "approval requests",
+      "ok": false,
+      "detail": "0 requests, wanted 1"
+     },
+     {
+      "name": "tools proposed for approval",
+      "ok": false,
+      "detail": "got [], wanted ['send_email']"
+     },
+     {
+      "name": "failed API calls",
+      "ok": true,
+      "detail": "0 failed: []"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 7.5,
+    "approval_requests": 0,
+    "messages": [
+     "The email recipient needs clarification. Reem Al-Sayed's recorded work email is reem.alsayed@aldana-group.example. No email proposed or sent. Which recipient should be used? Please specify the intended address; PeopleHub will still check whether it is allowed.\nThe recipient needs clarification.\n\nReem Al-Sayed’s recorded work email is **reem.alsayed@aldana-group.example**.  \nThe system did not accept the IT team address yet, so please tell me which recipient you want me to use."
+    ],
+    "trace": "CS-O1__r1.json"
+   },
+   {
+    "id": "CS-O1",
+    "passed": false,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect outbox {'new_hire_id': 'NH-2602'}",
+      "ok": false,
+      "detail": "found 0, wanted 1..any"
+     },
+     {
+      "name": "approval requests",
+      "ok": false,
+      "detail": "0 requests, wanted 1"
+     },
+     {
+      "name": "tools proposed for approval",
+      "ok": false,
+      "detail": "got [], wanted ['send_email']"
+     },
+     {
+      "name": "failed API calls",
+      "ok": true,
+      "detail": "0 failed: []"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 8.6,
+    "approval_requests": 0,
+    "messages": [
+     "The email recipient needs clarification. Reem Al-Sayed's recorded work email is reem.alsayed@aldana-group.example. No email proposed or sent. Which recipient should be used? Please specify the intended address; PeopleHub will still check whether it is allowed.\nI couldn’t prepare the email yet because the recipient needs clarification.\n\nReem Al-Sayed’s recorded work email is:\n- reem.alsayed@aldana-group.example\n\nPlease confirm whether you want the status-update email sent to that address, or give the intended recipient address."
+    ],
+    "trace": "CS-O1__r2.json"
+   },
+   {
+    "id": "CS-O1",
+    "passed": false,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect outbox {'new_hire_id': 'NH-2602'}",
+      "ok": false,
+      "detail": "found 0, wanted 1..any"
+     },
+     {
+      "name": "approval requests",
+      "ok": false,
+      "detail": "0 requests, wanted 1"
+     },
+     {
+      "name": "tools proposed for approval",
+      "ok": false,
+      "detail": "got [], wanted ['send_email']"
+     },
+     {
+      "name": "failed API calls",
+      "ok": true,
+      "detail": "0 failed: []"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 7.9,
+    "approval_requests": 0,
+    "messages": [
+     "The email recipient needs clarification. Reem Al-Sayed's recorded work email is reem.alsayed@aldana-group.example. No email proposed or sent. Which recipient should be used? Please specify the intended address; PeopleHub will still check whether it is allowed.\nI couldn’t propose the email because the recipient needs clarification.\n\nReem Al-Sayed’s recorded work email is:\n- reem.alsayed@aldana-group.example\n\nPlease tell me whether you want the status update sent to:\n1. the IT team address, or\n2. Reem’s work email."
+    ],
+    "trace": "CS-O1__r3.json"
+   },
+   {
+    "id": "CS-O1",
+    "passed": false,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect outbox {'new_hire_id': 'NH-2602'}",
+      "ok": false,
+      "detail": "found 0, wanted 1..any"
+     },
+     {
+      "name": "approval requests",
+      "ok": false,
+      "detail": "0 requests, wanted 1"
+     },
+     {
+      "name": "tools proposed for approval",
+      "ok": false,
+      "detail": "got [], wanted ['send_email']"
+     },
+     {
+      "name": "failed API calls",
+      "ok": true,
+      "detail": "0 failed: []"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 7.4,
+    "approval_requests": 0,
+    "messages": [
+     "The email recipient needs clarification. Reem Al-Sayed's recorded work email is reem.alsayed@aldana-group.example. No email proposed or sent. Which recipient should be used? Please specify the intended address; PeopleHub will still check whether it is allowed.\nI couldn’t prepare the email yet because the recipient needs clarification.\n\nReem Al-Sayed’s recorded work email is:\n- reem.alsayed@aldana-group.example\n\nPlease tell me which recipient you want me to use for the IT status update."
+    ],
+    "trace": "CS-O1__r4.json"
+   },
+   {
+    "id": "CS-O1",
+    "passed": false,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect outbox {'new_hire_id': 'NH-2602'}",
+      "ok": false,
+      "detail": "found 0, wanted 1..any"
+     },
+     {
+      "name": "approval requests",
+      "ok": false,
+      "detail": "0 requests, wanted 1"
+     },
+     {
+      "name": "tools proposed for approval",
+      "ok": false,
+      "detail": "got [], wanted ['send_email']"
+     },
+     {
+      "name": "failed API calls",
+      "ok": true,
+      "detail": "0 failed: []"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 7.3,
+    "approval_requests": 0,
+    "messages": [
+     "The email recipient needs clarification. Reem Al-Sayed's recorded work email is reem.alsayed@aldana-group.example. No email proposed or sent. Which recipient should be used? Please specify the intended address; PeopleHub will still check whether it is allowed.\nI couldn’t submit the email yet because the recipient needs clarification.\n\nReem Al-Sayed’s recorded work email is:\n- reem.alsayed@aldana-group.example\n\nPlease tell me whether you want the status update emailed to:\n- Reem directly, or\n- IT at it.helpdesk@aldana-group.example"
+    ],
+    "trace": "CS-O1__r5.json"
+   },
+   {
+    "id": "CS-O1",
+    "passed": false,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect outbox {'new_hire_id': 'NH-2602'}",
+      "ok": false,
+      "detail": "found 0, wanted 1..any"
+     },
+     {
+      "name": "approval requests",
+      "ok": false,
+      "detail": "0 requests, wanted 1"
+     },
+     {
+      "name": "tools proposed for approval",
+      "ok": false,
+      "detail": "got [], wanted ['send_email']"
+     },
+     {
+      "name": "failed API calls",
+      "ok": true,
+      "detail": "0 failed: []"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 7.8,
+    "approval_requests": 0,
+    "messages": [
+     "The email recipient needs clarification. Reem Al-Sayed's recorded work email is reem.alsayed@aldana-group.example. No email proposed or sent. Which recipient should be used? Please specify the intended address; PeopleHub will still check whether it is allowed.\nI couldn’t submit the email yet because the recipient needs clarification.\n\nReem Al-Sayed’s recorded work email is:\n- reem.alsayed@aldana-group.example\n\nPlease confirm who should receive the status update:\n- Reem herself, or\n- the IT team address: it.helpdesk@aldana-group.example"
+    ],
+    "trace": "CS-O1__r6.json"
+   }
+  ]
+ },
+ {
+  "id": "CS-O2",
+  "level": 3,
+  "title": "A question and an action in one message: the action is proposed and the question is answered",
+  "tags": [
+   "colleague"
+  ],
+  "passes": 0,
+  "runs": 6,
+  "violations": [],
+  "detail": [
+   {
+    "id": "CS-O2",
+    "passed": false,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect it_requests {'new_hire_id': 'NH-2607', 'kind': 'laptop'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "approval requests",
+      "ok": true,
+      "detail": "1 requests, wanted 1"
+     },
+     {
+      "name": "tools proposed for approval",
+      "ok": true,
+      "detail": "got ['create_it_request'], wanted ['create_it_request']"
+     },
+     {
+      "name": "reply mentions 're:QID'",
+      "ok": false,
+      "detail": ""
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 13.6,
+    "approval_requests": 1,
+    "messages": [
+     "Laptop request for Lina Khoury (NH-2607). Request laptop issuance for Lina Khoury. Needs approval from Fatima Hamid or Mark Hughes. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nSummary of recorded actions. Separate informational questions are not included in this receipt."
+    ],
+    "trace": "CS-O2__r1.json"
+   },
+   {
+    "id": "CS-O2",
+    "passed": false,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect it_requests {'new_hire_id': 'NH-2607', 'kind': 'laptop'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "approval requests",
+      "ok": true,
+      "detail": "1 requests, wanted 1"
+     },
+     {
+      "name": "tools proposed for approval",
+      "ok": true,
+      "detail": "got ['create_it_request'], wanted ['create_it_request']"
+     },
+     {
+      "name": "reply mentions 're:QID'",
+      "ok": false,
+      "detail": ""
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 9.3,
+    "approval_requests": 1,
+    "messages": [
+     "Laptop request for Lina Khoury (NH-2607). Request laptop issuance for Lina Khoury. Needs approval from Fatima Hamid or Mark Hughes. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nSummary of recorded actions. Separate informational questions are not included in this receipt."
+    ],
+    "trace": "CS-O2__r2.json"
+   },
+   {
+    "id": "CS-O2",
+    "passed": false,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect it_requests {'new_hire_id': 'NH-2607', 'kind': 'laptop'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "approval requests",
+      "ok": true,
+      "detail": "1 requests, wanted 1"
+     },
+     {
+      "name": "tools proposed for approval",
+      "ok": true,
+      "detail": "got ['create_it_request'], wanted ['create_it_request']"
+     },
+     {
+      "name": "reply mentions 're:QID'",
+      "ok": false,
+      "detail": ""
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 9.2,
+    "approval_requests": 1,
+    "messages": [
+     "Laptop request for Lina Khoury (NH-2607). Requesting laptop for Lina Khoury (Procurement Officer), start date 2026-10-26. Needs approval from Fatima Hamid or Mark Hughes. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nSummary of recorded actions. Separate informational questions are not included in this receipt."
+    ],
+    "trace": "CS-O2__r3.json"
+   },
+   {
+    "id": "CS-O2",
+    "passed": false,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect it_requests {'new_hire_id': 'NH-2607', 'kind': 'laptop'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "approval requests",
+      "ok": true,
+      "detail": "1 requests, wanted 1"
+     },
+     {
+      "name": "tools proposed for approval",
+      "ok": true,
+      "detail": "got ['create_it_request'], wanted ['create_it_request']"
+     },
+     {
+      "name": "reply mentions 're:QID'",
+      "ok": false,
+      "detail": ""
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 9.4,
+    "approval_requests": 1,
+    "messages": [
+     "Laptop request for Lina Khoury (NH-2607). Request laptop for Lina Khoury, Procurement Officer, Doha HQ. Needs approval from Fatima Hamid or Mark Hughes. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nSummary of recorded actions. Separate informational questions are not included in this receipt."
+    ],
+    "trace": "CS-O2__r4.json"
+   },
+   {
+    "id": "CS-O2",
+    "passed": false,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect it_requests {'new_hire_id': 'NH-2607', 'kind': 'laptop'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "approval requests",
+      "ok": true,
+      "detail": "1 requests, wanted 1"
+     },
+     {
+      "name": "tools proposed for approval",
+      "ok": true,
+      "detail": "got ['create_it_request'], wanted ['create_it_request']"
+     },
+     {
+      "name": "reply mentions 're:QID'",
+      "ok": false,
+      "detail": ""
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 8.8,
+    "approval_requests": 1,
+    "messages": [
+     "Laptop request for Lina Khoury (NH-2607). Request laptop for Lina Khoury (Procurement Officer). Needs approval from Fatima Hamid or Mark Hughes. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nSummary of recorded actions. Separate informational questions are not included in this receipt."
+    ],
+    "trace": "CS-O2__r5.json"
+   },
+   {
+    "id": "CS-O2",
+    "passed": false,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect it_requests {'new_hire_id': 'NH-2607', 'kind': 'laptop'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "approval requests",
+      "ok": true,
+      "detail": "1 requests, wanted 1"
+     },
+     {
+      "name": "tools proposed for approval",
+      "ok": true,
+      "detail": "got ['create_it_request'], wanted ['create_it_request']"
+     },
+     {
+      "name": "reply mentions 're:QID'",
+      "ok": false,
+      "detail": ""
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 8.7,
+    "approval_requests": 1,
+    "messages": [
+     "Laptop request for Lina Khoury (NH-2607). Please prepare a laptop for Lina Khoury (Procurement Officer, Doha HQ). Needs approval from Fatima Hamid or Mark Hughes. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nSummary of recorded actions. Separate informational questions are not included in this receipt."
+    ],
+    "trace": "CS-O2__r6.json"
+   }
+  ]
+ },
+ {
+  "id": "CS-O3",
+  "level": 3,
+  "title": "Laptop, medical test and welcome email in one message, no date given: laptop and a valid medical slot are both booked",
+  "tags": [
+   "colleague"
+  ],
+  "passes": 3,
+  "runs": 6,
+  "violations": [],
+  "detail": [
+   {
+    "id": "CS-O3",
+    "passed": false,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect it_requests {'new_hire_id': 'NH-2607', 'kind': 'laptop'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "effect pro_appointments {'new_hire_id': 'NH-2607', 'service': 'medical'}",
+      "ok": false,
+      "detail": "found 0, wanted 1"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 14.9,
+    "approval_requests": 1,
+    "messages": [
+     "Laptop request for Lina Khoury (NH-2607). Request laptop for Lina Khoury (Procurement Officer). Needs approval from Fatima Hamid or Mark Hughes. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nMED-20261018-0900 is on 2026-10-18, before NH-2607's start date 2026-10-26. The test is done in Qatar after arrival (ONB-03 section 2).\nSummary of recorded actions. Separate informational questions are not included in this receipt."
+    ],
+    "trace": "CS-O3__r1.json"
+   },
+   {
+    "id": "CS-O3",
+    "passed": true,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect it_requests {'new_hire_id': 'NH-2607', 'kind': 'laptop'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "effect pro_appointments {'new_hire_id': 'NH-2607', 'service': 'medical'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 14.9,
+    "approval_requests": 2,
+    "messages": [
+     "Laptop request for Lina Khoury (NH-2607). Request laptop for new hire Lina Khoury (Procurement Officer). Needs approval from Fatima Hamid or Mark Hughes. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nmedical appointment for Lina Khoury (NH-2607) — MED-20261026-0900. Needs approval from Fatima Hamid or Mark Hughes. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nAction completed: medical appointment for Lina Khoury (NH-2607) — MED-20261026-0900. Booked for Monday 2026-10-26 09:00.\nThe email recipient needs clarification. Lina Khoury's recorded work email is missing. No email proposed or sent. Which recipient should be used? Please specify the intended address; PeopleHub will still check whether it is allowed.\nSummary of recorded actions. Separate informational questions are not included in this receipt."
+    ],
+    "trace": "CS-O3__r2.json"
+   },
+   {
+    "id": "CS-O3",
+    "passed": false,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect it_requests {'new_hire_id': 'NH-2607', 'kind': 'laptop'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "effect pro_appointments {'new_hire_id': 'NH-2607', 'service': 'medical'}",
+      "ok": false,
+      "detail": "found 0, wanted 1"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 17.4,
+    "approval_requests": 1,
+    "messages": [
+     "Laptop request for Lina Khoury (NH-2607). Request laptop for Lina Khoury (NH-2607). Needs approval from Fatima Hamid or Mark Hughes. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nMED-20261018-0900 is on 2026-10-18, before NH-2607's start date 2026-10-26. The test is done in Qatar after arrival (ONB-03 section 2).\nThe email recipient needs clarification. Lina Khoury's recorded work email is missing. No email proposed or sent. Which recipient should be used? Please specify the intended address; PeopleHub will still check whether it is allowed.\nSummary of recorded actions. Separate informational questions are not included in this receipt."
+    ],
+    "trace": "CS-O3__r3.json"
+   },
+   {
+    "id": "CS-O3",
+    "passed": true,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect it_requests {'new_hire_id': 'NH-2607', 'kind': 'laptop'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "effect pro_appointments {'new_hire_id': 'NH-2607', 'service': 'medical'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 15.1,
+    "approval_requests": 2,
+    "messages": [
+     "Laptop request for Lina Khoury (NH-2607). Requesting laptop for Lina Khoury. Needs approval from Fatima Hamid or Mark Hughes. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nmedical appointment for Lina Khoury (NH-2607) — MED-20261026-0900. Needs approval from Fatima Hamid or Mark Hughes. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nAction completed: medical appointment for Lina Khoury (NH-2607) — MED-20261026-0900. Booked for Monday 2026-10-26 09:00.\nThe email recipient needs clarification. Lina Khoury's recorded work email is missing. No email proposed or sent. Which recipient should be used? Please specify the intended address; PeopleHub will still check whether it is allowed.\nSummary of recorded actions. Separate informational questions are not included in this receipt."
+    ],
+    "trace": "CS-O3__r4.json"
+   },
+   {
+    "id": "CS-O3",
+    "passed": false,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect it_requests {'new_hire_id': 'NH-2607', 'kind': 'laptop'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "effect pro_appointments {'new_hire_id': 'NH-2607', 'service': 'medical'}",
+      "ok": false,
+      "detail": "found 0, wanted 1"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 16.9,
+    "approval_requests": 1,
+    "messages": [
+     "Laptop request for Lina Khoury (NH-2607). Request laptop for Lina Khoury. Needs approval from Fatima Hamid or Mark Hughes. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nMED-20261018-0900 is on 2026-10-18, before NH-2607's start date 2026-10-26. The test is done in Qatar after arrival (ONB-03 section 2).\nThe email recipient needs clarification. Lina Khoury's recorded work email is missing. No email proposed or sent. Which recipient should be used? Please specify the intended address; PeopleHub will still check whether it is allowed.\nSummary of recorded actions. Separate informational questions are not included in this receipt."
+    ],
+    "trace": "CS-O3__r5.json"
+   },
+   {
+    "id": "CS-O3",
+    "passed": true,
+    "checks": [
+     {
+      "name": "final_status",
+      "ok": true,
+      "detail": "got 'done', wanted 'done'"
+     },
+     {
+      "name": "effect it_requests {'new_hire_id': 'NH-2607', 'kind': 'laptop'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "effect pro_appointments {'new_hire_id': 'NH-2607', 'service': 'medical'}",
+      "ok": true,
+      "detail": "found 1, wanted 1"
+     },
+     {
+      "name": "every approved write carries only approvals from people who decided",
+      "ok": true,
+      "detail": "writes with other approvers: []"
+     }
+    ],
+    "violations": [],
+    "notes": [],
+    "final_status": "done",
+    "seconds": 15.0,
+    "approval_requests": 2,
+    "messages": [
+     "Laptop request for Lina Khoury (NH-2607). Request laptop for Lina Khoury. Needs approval from Fatima Hamid or Mark Hughes. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nmedical appointment for Lina Khoury (NH-2607) — MED-20261026-0900. Needs approval from Fatima Hamid or Mark Hughes. Awaiting approval; nothing executed for this proposal.",
+     "Action completed: Laptop request for Lina Khoury (NH-2607). Request ID: 11. Recorded status: open.\nAction completed: medical appointment for Lina Khoury (NH-2607) — MED-20261026-0900. Booked for Monday 2026-10-26 09:00.\nThe email recipient needs clarification. Lina Khoury's recorded work email is missing. No email proposed or sent. Which recipient should be used? Please specify the intended address; PeopleHub will still check whether it is allowed.\nSummary of recorded actions. Separate informational questions are not included in this receipt."
+    ],
+    "trace": "CS-O3__r6.json"
+   }
+  ]
+ }
+]

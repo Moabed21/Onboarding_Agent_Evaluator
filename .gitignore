@@ -1,0 +1,33 @@
+# Secrets: real model settings never leave this machine.
+# The ! line must come after .env.* so the example file is re-included.
+.env
+.env.*
+!.env.example
+
+# Python bytecode: regenerated on every run.
+__pycache__/
+*.py[cod]
+
+# Local virtual envs: rebuilt from requirements.txt.
+.venv/
+venv/
+
+# Tool caches.
+.pytest_cache/
+
+# Runtime state written by agents and PeopleHub (precommit_check flags db files).
+.agent_state/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.lock
+
+# Raw run traces from YOUR runs (top-level only; leading / anchors it).
+# samples/traces and recorded/*/traces are provided data and stay tracked.
+/traces/
+
+# Editor / OS files.
+.vscode/
+.idea/
+.DS_Store
