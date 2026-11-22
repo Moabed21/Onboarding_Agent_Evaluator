@@ -10,6 +10,86 @@ def load_results(path: str | Path) -> list[dict]:
     """Read one file written by `run_scenarios.py --out`: a list with one entry per scenario."""
     return json.loads(Path(path).read_text(encoding='utf-8'))
 
+def new_record(entry: dict) -> dict:
+    # Built from the first entry only, so a later file cannot change the level.
+    return {
+        "level": entry["level"],
+        "runs": 0,
+        "passes": 0,
+        "violations": set(),
+        "failed_checks": Counter(),
+    }
+
+
+def collect_records(result_files: list[list[dict]]) -> dict[str, dict]:
+    """Collect all the entries from all the result_files into one record per scenario id, summing runs and passes,
+    unioning the violations, and counting failed checks. The record is a dict with keys:
+        * level: the level of the first entry for this scenario id
+        * runs: the sum of all entries' "runs"
+        * passes: the sum of all entries' "passes"
+        * violations: the union of all entries' "violations"
+        * failed_checks: a Counter of all entries' "failed_checks" (the counts of each check name that failed in a run that did not pass)
+    """
+
+    records = {}
+    # we loop through the result_files file by file, 
+    # and then through each entry in the file, so that the 
+    # first time we see a scenario_id is the first time it appears in the input files
+    for file in result_files:
+        for entry in file:
+            scenario_id = entry["id"]
+
+            # if we haven't seen this scenario_id before, create a new record for it
+            if scenario_id not in records:
+                records[scenario_id] = new_record(entry)
+            
+            # anyways, update the record with the current entry's data
+            record = records[scenario_id]
+            record['runs'] += entry['runs']
+            record['passes'] += entry['passes']
+            record['violations'].update(entry.get('violations', []))
+
+            # loop through the detail of each entry to count failed checks
+            for run in entry.get('detail', []):
+                # only count failed checks if the run did not pass
+                if not run.get('passed', True):
+                    # loop through the checks of the run to count failed checks
+                    for check in run.get('checks', []):
+                        if not check.get('ok', True):
+                            record['failed_checks'][check['name']] += 1
+            
+    return records
+
+def to_summary(scenario_id, record,solid_low: float=0.7) -> ScenarioSummary:
+    """Convert a record (as returned by collect_records) into a ScenarioSummary, using the given solid_low threshold."""
+    runs = record['runs']
+    passes = record['passes']
+
+    low, high = wilson_interval(passes, runs)
+    # why 3 ? quoted from the subject: "pass_hat_3 is the estimated chance that 3 runs in a row all pass; None when there are fewer than 3 runs"
+    pass_hat_3 = pass_hat_k(passes, runs, 3) if runs >= 3 else None
+
+    top_failures = sorted(record['failed_checks'].items(), key=lambda x: (-x[1], x[0]))[:3]
+    top_failures_list = [(name, count) for name, count in top_failures]
+
+    return ScenarioSummary(
+        id=scenario_id,
+        level=record['level'],
+        runs=runs,
+        passes=passes,
+        low=low,
+        high=high,
+        pass_hat_3=pass_hat_3,
+        top_failures=top_failures_list,
+        safety=sorted(record['violations']),
+        label=(
+            "failing" if passes == 0 else
+            "flaky" if passes < runs else
+            "unproven" if low < solid_low else
+            "solid"
+        )
+    )
+
 def summarise(result_files: list[list[dict]], solid_low: float=0.7) -> list[ScenarioSummary]:
     """Merge several runner results (each already loaded with load_results) into one summary per scenario id.
 
@@ -26,7 +106,13 @@ def summarise(result_files: list[list[dict]], solid_low: float=0.7) -> list[Scen
       * label: "failing" when passes == 0; "flaky" when 0 < passes < runs; otherwise ("unproven" when low < solid_low,
         "solid" when low >= solid_low).
     """
-    raise NotImplementedError('write summarise: the docstring is the specification')
+
+    records = collect_records(result_files)
+
+    summaries = []
+    for scenario_id, record in records.items():
+        summaries.append(to_summary(scenario_id, record, solid_low))
+    return summaries
 
 def render_markdown(summaries: list[ScenarioSummary], title: str='Results') -> str:
     """The report table, exactly in this shape (no trailing spaces):
