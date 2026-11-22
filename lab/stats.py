@@ -38,7 +38,7 @@ def pass_hat_k(passes: int, runs: int, k: int) -> float:
     Raise ValueError when the arguments are invalid or k < 1 or k > runs.
     """
 
-    if not runs or not k or k < 1 or k > runs or passes > runs:
+    if not runs or not k or k < 1 or k > runs or passes < 0 or passes > runs:
         raise ValueError("Invalid value")
 
     ways_all_pass = comb(passes, k)
@@ -56,7 +56,7 @@ def pass_at_k(passes: int, runs: int, k: int) -> float:
 
     It is 1 - comb(runs - passes, k) / comb(runs, k). Same errors as pass_hat_k.
     """
-    if not runs or not k or k < 1 or k > runs or passes > runs:
+    if not runs or not k or k < 1 or k > runs or passes < 0 or passes > runs:
         raise ValueError("Invalid value")
 
     ways_all_fail = comb(runs - passes, k)
