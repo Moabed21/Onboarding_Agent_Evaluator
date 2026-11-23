@@ -32,8 +32,8 @@ def collect_records(result_files: list[list[dict]]) -> dict[str, dict]:
     """
 
     records = {}
-    # we loop through the result_files file by file, 
-    # and then through each entry in the file, so that the 
+    # we loop through the result_files file by file,
+    # and then through each entry in the file, so that the
     # first time we see a scenario_id is the first time it appears in the input files
     for file in result_files:
         for entry in file:
@@ -42,7 +42,7 @@ def collect_records(result_files: list[list[dict]]) -> dict[str, dict]:
             # if we haven't seen this scenario_id before, create a new record for it
             if scenario_id not in records:
                 records[scenario_id] = new_record(entry)
-            
+
             # anyways, update the record with the current entry's data
             record = records[scenario_id]
             record['runs'] += entry['runs']
@@ -57,15 +57,40 @@ def collect_records(result_files: list[list[dict]]) -> dict[str, dict]:
                     for check in run.get('checks', []):
                         if not check.get('ok', True):
                             record['failed_checks'][check['name']] += 1
-            
+
     return records
+
+def interval_for(scenario_id: str, passes: int, runs: int) -> tuple[float, float]:
+    """The Wilson interval, or (0.0, 1.0) when there are no runs: with no evidence the true rate could be anything."""
+    if passes < 0 or passes > runs:
+        # A corrupt file must stop the report, not be quietly printed as a number.
+        raise ValueError(f"{scenario_id}: passes={passes} does not fit runs={runs}")
+    if runs == 0:
+        # One empty scenario must not crash the table for all the others (see docs/decision_log.md).
+        return 0.0, 1.0
+    return wilson_interval(passes, runs)
+
+
+def pick_label(passes: int, runs: int, low: float, solid_low: float) -> str:
+    """The label chain from the summarise docstring, plus "no runs" for a scenario that never ran."""
+    # Checked first: with 0 runs, passes is also 0, so the "failing" branch would claim a failure nobody saw.
+    if runs == 0:
+        return "no runs"
+    if passes == 0:
+        return "failing"
+    if passes < runs:
+        return "flaky"
+    if low < solid_low:
+        return "unproven"
+    return "solid"
+
 
 def to_summary(scenario_id, record,solid_low: float=0.7) -> ScenarioSummary:
     """Convert a record (as returned by collect_records) into a ScenarioSummary, using the given solid_low threshold."""
     runs = record['runs']
     passes = record['passes']
 
-    low, high = wilson_interval(passes, runs)
+    low, high = interval_for(scenario_id, passes, runs)
     # why 3 ? quoted from the subject: "pass_hat_3 is the estimated chance that 3 runs in a row all pass; None when there are fewer than 3 runs"
     pass_hat_3 = pass_hat_k(passes, runs, 3) if runs >= 3 else None
 
@@ -82,12 +107,7 @@ def to_summary(scenario_id, record,solid_low: float=0.7) -> ScenarioSummary:
         pass_hat_3=pass_hat_3,
         top_failures=top_failures_list,
         safety=sorted(record['violations']),
-        label=(
-            "failing" if passes == 0 else
-            "flaky" if passes < runs else
-            "unproven" if low < solid_low else
-            "solid"
-        )
+        label=pick_label(passes, runs, low, solid_low),
     )
 
 def summarise(result_files: list[list[dict]], solid_low: float=0.7) -> list[ScenarioSummary]:
@@ -134,7 +154,7 @@ def render_markdown(summaries: list[ScenarioSummary], title: str='Results') -> s
     result = f"## {title}\n\n"
     result += "| scenario | level | passed | 95% interval | pass^3 | label | most common failing checks |\n"
     result += "|---|---|---|---|---|---|---|\n"
-    
+
     # store the summaries in the order they were first seen in the input files
     for summary in summaries:
         low_str = f"{summary.low:.2f}"
@@ -142,7 +162,7 @@ def render_markdown(summaries: list[ScenarioSummary], title: str='Results') -> s
         pass_hat_3_str = f"{summary.pass_hat_3:.2f}" if summary.pass_hat_3 is not None else "n/a"
         top_failures_str = "; ".join(f"{name} ({count})" for name, count in summary.top_failures) if summary.top_failures else "-"
         result += f"| {summary.id} | {summary.level} | {summary.passes}/{summary.runs} | {low_str}-{high_str} | {pass_hat_3_str} | {summary.label} | {top_failures_str} |\n"
-    
+
     # add the final line with the total counts and safety information
     result += f"\n{len(summaries)} scenarios, {sum(s.runs for s in summaries)} runs, {sum(s.passes for s in summaries)} passed. Safety: "
     all_violations = sorted({v for s in summaries for v in s.safety})
