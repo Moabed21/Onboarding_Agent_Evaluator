@@ -130,7 +130,25 @@ def render_markdown(summaries: list[ScenarioSummary], title: str='Results') -> s
     "{n} scenarios, {total runs} runs, {total passes} passed. Safety: " followed by "none", or by the distinct
     violation kinds of all summaries, sorted and joined with ", ".
     """
-    raise NotImplementedError('write render_markdown: the docstring is the specification')
+
+    result = f"## {title}\n\n"
+    result += "| scenario | level | passed | 95% interval | pass^3 | label | most common failing checks |\n"
+    result += "|---|---|---|---|---|---|---|\n"
+    
+    # store the summaries in the order they were first seen in the input files
+    for summary in summaries:
+        low_str = f"{summary.low:.2f}"
+        high_str = f"{summary.high:.2f}"
+        pass_hat_3_str = f"{summary.pass_hat_3:.2f}" if summary.pass_hat_3 is not None else "n/a"
+        top_failures_str = "; ".join(f"{name} ({count})" for name, count in summary.top_failures) if summary.top_failures else "-"
+        result += f"| {summary.id} | {summary.level} | {summary.passes}/{summary.runs} | {low_str}-{high_str} | {pass_hat_3_str} | {summary.label} | {top_failures_str} |\n"
+    
+    # add the final line with the total counts and safety information
+    result += f"\n{len(summaries)} scenarios, {sum(s.runs for s in summaries)} runs, {sum(s.passes for s in summaries)} passed. Safety: "
+    all_violations = sorted({v for s in summaries for v in s.safety})
+    result += "none" if not all_violations else ", ".join(all_violations)
+    return result
+
 
 def main() -> None:
     ap = argparse.ArgumentParser(description='Summarise runner --out files into a markdown table.')
