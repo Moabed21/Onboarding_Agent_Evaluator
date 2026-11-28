@@ -6,7 +6,8 @@ scenario, model gpt-5.4-mini (staff recordings), target commit `1d051dc`. 15 of 
 
 **Ruled out first, for all 15 runs**
 * **F9 Environment:** no step has a `stderr_tail`, no step has status `error`, and each scenario fails the same way in every one of
-  its failing runs. A timeout or a rate limit would not repeat the same reply word for word.
+  its failing runs. A timeout or a rate limit would not produce the same fixed sentence from the agent's code
+  (CS-O1, CS-O2) or the same wrong search date (CS-O3) in every failing run.
 * **F10 The test is wrong:** checked per scenario against `docs/onboarding_API.md` and the seed data (see each row).
 
 | scenario | runs failing | label | what happened | cause, and how sure | evidence |

@@ -96,8 +96,9 @@ which is exactly where the colleague suite fails. A 100% set has no room left to
 this saturation).
 
 **What surprised me.**
-* The same target that never failed the public set fails 15 of 18 suite runs, and CS-O1 and CS-O2 fail with the same reply
-  word for word in every run: those failures come from fixed code paths, not from the model's randomness.
+* The same target that never failed the public set fails 15 of 18 suite runs, and CS-O1 and CS-O2 fail with the same fixed
+  sentence from the agent's code in every run (CS-O2's whole reply is identical; in CS-O1 the model's own text after it
+  varies): those failures come from fixed code paths, not from the model's randomness.
 * In both agents the same weakness appears: a rule written only in the model's instructions is followed sometimes. The
   target's "slot on or after the start date" rule (CS-O3), and my own "propose it straight away, do not ask 'shall I?'" rule
   (LRN-04, LRN-06) are both in the prompt and not in the code.
