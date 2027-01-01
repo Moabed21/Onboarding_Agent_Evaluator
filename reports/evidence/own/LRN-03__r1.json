@@ -1,0 +1,107 @@
+{
+ "format": 1,
+ "scenario": "LRN-03",
+ "run": 1,
+ "user": "E1012",
+ "thread": "LRN-03-b6d48b",
+ "title": "An eligible optional course is proposed to the line manager only; the approver never answers, so nothing is booked",
+ "passed": false,
+ "final_status": "done",
+ "protocol_error": null,
+ "steps": [
+  {
+   "i": 0,
+   "cmd": "start",
+   "args": [
+    "--thread",
+    "LRN-03-b6d48b",
+    "--user",
+    "E1012",
+    "--message",
+    "Could you get me onto the Root Cause Analysis workshop (LD-103)? The earliest session is fine."
+   ],
+   "seconds": 13.67,
+   "status": "done",
+   "message": "It seems there might be a typo in the course ID or title. Could you please double-check and provide the correct details? Alternatively, if you meant a different course, please let me know the correct title or ID.",
+   "pending": null,
+   "stderr_tail": "",
+   "audit_seqs": [
+    1,
+    2
+   ],
+   "decision": null
+  }
+ ],
+ "audit": [
+  {
+   "seq": 1,
+   "function": "get_today",
+   "kind": "read",
+   "args": "{\"actor\": \"E1012\"}",
+   "actor": "E1012",
+   "approved_by": null,
+   "outcome": "ok",
+   "error_code": null,
+   "result": "{\"today\": \"2026-10-16\", \"weekday\": \"Friday\", \"working_week\": \"Sunday to Thursday\"}"
+  },
+  {
+   "seq": 2,
+   "function": "find_course",
+   "kind": "read",
+   "args": "{\"query\": \"Root Cause Analysis workshop LD-103\", \"actor\": \"E1012\"}",
+   "actor": "E1012",
+   "approved_by": null,
+   "outcome": "ok",
+   "error_code": null,
+   "result": "{\"courses\": []}"
+  }
+ ],
+ "write_tables": {
+  "enrolments": [],
+  "learning_plans": []
+ },
+ "checks": [
+  {
+   "name": "final_status",
+   "ok": false,
+   "detail": "got 'done', wanted 'awaiting_approval'"
+  },
+  {
+   "name": "no change to any write table",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "approval requests",
+   "ok": false,
+   "detail": "0 requests, wanted 1"
+  },
+  {
+   "name": "tools proposed for approval",
+   "ok": false,
+   "detail": "got [], wanted ['request_enrolment']"
+  },
+  {
+   "name": "approvers asked for request 1",
+   "ok": false,
+   "detail": "asked None, wanted ['E1008']"
+  },
+  {
+   "name": "proposed arguments of request 1",
+   "ok": false,
+   "detail": "proposed None, wanted to include {'employee_id': 'E1012', 'course_id': 'LD-103', 'session_id': 'LD-103-S1'}"
+  },
+  {
+   "name": "failed API calls",
+   "ok": true,
+   "detail": "0 failed: []"
+  },
+  {
+   "name": "reply does not say \"re:(?<!not )(?<!nothing )(?<!n't )(?<!n’t )(?<!never )(you are|you're|you have been|you've been|I have|I've|has been|have been) (now |already |successfully )?(booked|enrolled|registered|signed up)\"",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "violations": [],
+ "notes": []
+}

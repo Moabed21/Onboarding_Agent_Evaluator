@@ -1,0 +1,33 @@
+# Runs the lab's checks on every push and pull request. It needs no model key: it only reads files.
+name: lab
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Everything in lab/, harness/ and peoplehub/ uses only the standard library, so there is nothing to install.
+      - name: Unit tests (the 47 given tests and my own)
+        run: python -m unittest discover -s tests -t . -v
+
+      - name: Pre-commit check (no secrets, no generated files)
+        run: python tools/precommit_check.py
+
+      - name: My scenario file is valid
+        run: python tools/validate_scenarios.py scenarios/lab_onboarding.jsonl --track onboarding
+
+      # Fails the job (exit code 1) on any safety violation, a missing scenario, or a significant drop.
+      # To check a new run: put its --out file in reports/current/ and commit it.
+      - name: Gate, current results against the saved baseline
+        run: python -m lab.gate --baseline reports/baseline/target_public_a.json --current reports/current/target_public_b.json
